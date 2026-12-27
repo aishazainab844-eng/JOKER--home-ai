@@ -1,80 +1,29 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10121a">
-  <meta name="description" content="JOKER HOME AI — your home and project assistant.">
-  <title>JOKER HOME AI</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10121a">
+<meta name="description" content="JOKER HOME AI — your voice-first home and project assistant.">
+<title>JOKER HOME AI</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Joker Home AI home"><span class="brand-mark">J</span><span>JOKER <small>HOME AI</small></span></a>
-      <span class="connection"><i></i> Prototype</span>
-    </header>
-
-    <main>
-      <section class="hero">
-        <div class="eyebrow">YOUR PERSONAL ASSISTANT</div>
-        <h1>Good to see you.</h1>
-        <p>One assistant. Two ways to get things done.</p>
-        <div class="assistant-orb" aria-hidden="true"><span>J</span></div>
-        <div class="status-line"><span class="pulse"></span> Joker is ready for a test</div>
-      </section>
-
-      <nav class="mode-switch" aria-label="Choose assistant mode">
-        <button class="mode active" data-mode="home" aria-pressed="true">⌂ &nbsp; HOME MODE</button>
-        <button class="mode" data-mode="project" aria-pressed="false">▣ &nbsp; PROJECT MODE</button>
-      </nav>
-
-      <section class="mode-panel" id="home-panel">
-        <div class="section-heading"><div><span class="eyebrow">HOME MODE</span><h2>Make home life easier</h2></div><span class="mode-icon">⌂</span></div>
-        <div class="quick-grid">
-          <button class="quick-card" data-prompt="Help me make a simple plan for today"><span>☀</span><b>Plan my day</b><small>Build a simple routine</small></button>
-          <button class="quick-card" data-prompt="Help me make a room cleaning checklist"><span>✧</span><b>Clean my room</b><small>Create a task checklist</small></button>
-          <button class="quick-card" data-prompt="Help me set a reminder"><span>◷</span><b>Reminders</b><small>Plan something important</small></button>
-          <button class="quick-card" data-prompt="Explain how the future robot dock should work"><span>⌁</span><b>Robot ideas</b><small>Plan future hardware</small></button>
-        </div>
-      </section>
-
-      <section class="mode-panel hidden" id="project-panel">
-        <div class="section-heading"><div><span class="eyebrow">PROJECT MODE</span><h2>Build your next big idea</h2></div><span class="mode-icon">▣</span></div>
-        <div class="quick-grid">
-          <button class="quick-card" data-prompt="Help me break my project into small steps"><span>▤</span><b>Project plan</b><small>Steps and milestones</small></button>
-          <button class="quick-card" data-prompt="Help me research a topic and list useful sources"><span>⌕</span><b>Research</b><small>Organise useful information</small></button>
-          <button class="quick-card" data-prompt="Help me understand and debug some code"><span>‹/›</span><b>Coding help</b><small>Review code and errors</small></button>
-          <button class="quick-card" data-prompt="Help me organise my tasks and deadlines"><span>✓</span><b>My tasks</b><small>Track what comes next</small></button>
-        </div>
-      </section>
-
-      <section class="chat-card" aria-label="Joker assistant chat">
-        <div class="chat-title"><div class="mini-orb">J</div><div><b>Talk to Joker</b><small>Prototype conversation</small></div><span class="privacy-tag">LOCAL DEMO</span></div>
-        <div id="chat-log" class="chat-log" aria-live="polite">
-          <div class="bubble joker-bubble">Hello! I'm Joker. This is the first app prototype. I can test the interface and voice input, but my live AI service is not connected yet.</div>
-        </div>
-        <form id="chat-form" class="composer">
-          <input id="message-input" type="text" autocomplete="off" placeholder="Type a message..." aria-label="Message Joker">
-          <button class="voice-button" id="voice-button" type="button" aria-label="Use voice input" title="Use voice input">🎙</button>
-          <button class="send-button" type="submit" aria-label="Send message">➤</button>
-        </form>
-        <p class="voice-note" id="voice-note">Voice input depends on browser support and permission.</p>
-      </section>
-
-      <section class="build-note">
-        <span class="note-icon">ⓘ</span>
-        <div><b>What works in this first version?</b><p>Mode switching, quick prompts, a local demo chat, and optional browser voice input. No camera recording, remote access, real AI connection, or robot movement is active.</p></div>
-      </section>
-    </main>
-    <footer>JOKER HOME AI <span>•</span> EARLY PROTOTYPE</footer>
-  </div>
-  <script src="app.js"></script>
-  <script>
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-    }
-  </script>
-</body>
-</html>
+<body><div class="app-shell">
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">J</span><span>JOKER <small>HOME AI</small></span></a><span class="connection"><i></i> Voice prototype</span></header>
+<main>
+<section class="hero"><div class="eyebrow">YOUR VOICE-FIRST ASSISTANT</div><h1>Talk to Joker.</h1><p>Tap the microphone and say what you need.</p><div class="assistant-orb" aria-hidden="true"><span>J</span></div><div class="status-line" id="assistant-status"><span class="pulse"></span> Joker is ready to listen</div></section>
+<nav class="mode-switch" aria-label="Choose assistant mode"><button class="mode active" data-mode="home" aria-pressed="true">⌂ &nbsp; HOME MODE</button><button class="mode" data-mode="project" aria-pressed="false">▣ &nbsp; PROJECT MODE</button></nav>
+<section class="mode-panel" id="home-panel"><div class="section-heading"><div><span class="eyebrow">HOME MODE</span><h2>Make home life easier</h2></div><span class="mode-icon">⌂</span></div><div class="quick-grid">
+<button class="quick-card" data-prompt="Help me make a simple plan for today"><span>☀</span><b>Plan my day</b><small>Build a simple routine</small></button><button class="quick-card" data-prompt="Help me make a room cleaning checklist"><span>✧</span><b>Clean my room</b><small>Create a task checklist</small></button><button class="quick-card" data-prompt="Help me set a reminder"><span>◷</span><b>Reminders</b><small>Plan something important</small></button><button class="quick-card" data-prompt="Explain how the future robot dock should work"><span>⌁</span><b>Robot ideas</b><small>Plan future hardware</small></button>
+</div></section>
+<section class="mode-panel hidden" id="project-panel"><div class="section-heading"><div><span class="eyebrow">PROJECT MODE</span><h2>Build your next big idea</h2></div><span class="mode-icon">▣</span></div><div class="quick-grid">
+<button class="quick-card" data-prompt="Help me break my project into small steps"><span>▤</span><b>Project plan</b><small>Steps and milestones</small></button><button class="quick-card" data-prompt="Help me research a topic and list useful sources"><span>⌕</span><b>Research</b><small>Organise useful information</small></button><button class="quick-card" data-prompt="Help me understand and debug some code"><span>‹/›</span><b>Coding help</b><small>Review code and errors</small></button><button class="quick-card" data-prompt="Help me organise my tasks and deadlines"><span>✓</span><b>My tasks</b><small>Track what comes next</small></button>
+</div></section>
+<section class="chat-card" aria-label="Joker voice assistant">
+<div class="chat-title"><div class="mini-orb">J</div><div><b>Voice conversation</b><small id="voice-capability">Checking browser voice support…</small></div><span class="privacy-tag">DEMO</span></div>
+<div class="voice-stage"><button class="big-mic" id="voice-button" type="button" aria-label="Start voice input"><span>🎙</span><b>Tap to speak</b></button><p id="voice-note" class="voice-note" aria-live="polite">Your browser may ask for microphone permission.</p></div>
+<div id="chat-log" class="chat-log" aria-live="polite"><div class="bubble joker-bubble">Hello! I'm Joker. Tap the microphone and speak. This prototype can capture your voice and read its demo reply aloud. My live AI brain is not connected yet.</div></div>
+<form id="chat-form" class="composer"><input id="message-input" type="text" autocomplete="off" placeholder="Or type a message…" aria-label="Type a message to Joker"><button class="send-button" type="submit" aria-label="Send message">➤</button></form>
+<button class="stop-speaking" id="stop-speaking" type="button">Stop Joker speaking</button>
+</section>
+<section class="build-note"><span class="note-icon">ⓘ</span><div><b>Honest prototype status</b><p>Voice capture and spoken demo replies use your browser's built-in speech features. The real AI service, camera, remote control and physical robot are not connected yet. Microphone audio is processed by the browser speech service; this page does not save recordings.</p></div></section>
+</main><footer>JOKER HOME AI <span>•</span> VOICE-FIRST PROTOTYPE</footer></div>
+<script src="app.js"></script><script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
+</body></html>
